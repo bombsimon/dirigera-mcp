@@ -1,0 +1,49 @@
+[project]
+name = "dirigera-mcp"
+version = "0.1.0"
+description = "MCP server for the IKEA DIRIGERA smart home hub"
+readme = "README.md"
+authors = [
+    { name = "Simon Sawert", email = "simon@sawert.se" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "attrs>=26.1.0",
+    "httpx2>=2.16.2",
+    "mcp>=2.3.0",
+    "python-dateutil>=4.0.0",
+]
+
+[project.scripts]
+dirigera-mcp = "dirigera_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "openapi-python-client>=0.30.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.111",
+]
+
+[tool.ruff]
+extend-exclude = ["src/dirigera_mcp/client"]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["conftest", "dirigera_mcp"]
+
+[tool.ty.environment]
+root = ["src", "tests"]
+
+[tool.ty.src]
+exclude = ["src/dirigera_mcp/client"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
